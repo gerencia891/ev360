@@ -4,9 +4,9 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>EV 360° — Mishell Fontalvo</title>
-<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.25.6/babel.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 <style>
@@ -44,7 +44,7 @@ button{font-family:inherit;cursor:pointer}
 </style>
 </head>
 <body>
-<div id="root"></div>
+<div id="root"><div id="boot" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#888;font-family:-apple-system,sans-serif"><div style="font-size:20px;font-weight:700;color:#e8a627">EV 360°</div><div>Cargando…</div></div></div>
 <script>
 firebase.initializeApp({
   apiKey:"AIzaSyALCwXNrwJuc-jY_1FPPvewtyY113jf4e8",
@@ -548,6 +548,16 @@ function App(){
 }
 const root=ReactDOM.createRoot(document.getElementById("root"));
 root.render(<App/>);
+</script>
+<script>
+window.addEventListener('load',function(){
+  setTimeout(function(){
+    var b=document.getElementById('boot');
+    if(b){
+      document.getElementById('root').innerHTML='<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:30px;font-family:-apple-system,sans-serif;color:#444"><div style="font-size:22px;font-weight:700;color:#e8a627">EV 360°</div><div style="max-width:340px;line-height:1.6">No se pudo cargar la aplicacion. Suele ser un problema temporal de conexion. Reintenta en unos segundos.</div><button onclick="location.reload()" style="background:#e8a627;color:#fff;border:none;padding:11px 24px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer">Reintentar</button></div>';
+    }
+  },7000);
+});
 </script>
 </body>
 </html>
